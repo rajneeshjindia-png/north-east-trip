@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,20 +8,60 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #f6f8f7;
+    /* High-Contrast Dark Theme (Default) */
+    :root,
+    html[data-theme="dark"] {
+      --bg: #0b120f;
+      --surface: #131e19;
+      --surface-elevated: #17251f;
+      --surface-alt: #1b2b24;
+      --nav-bg: rgba(11, 18, 15, 0.92);
+      --primary: #34d399;
+      --primary-deep: #064e3b;
+      --primary-badge-bg: #10b981;
+      --primary-badge-text: #042419;
+      --primary-light: rgba(52, 211, 153, 0.14);
+      --primary-border: rgba(52, 211, 153, 0.32);
+      --accent: #fbbf24;
+      --accent-light: rgba(251, 191, 36, 0.14);
+      --accent-border: rgba(251, 191, 36, 0.35);
+      --accent-text: #fde68a;
+      --tip-text: #d1fae5;
+      --text: #f1f6f3;
+      --text-muted: #a5b8af;
+      --border: #24362e;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+      --node-bg: #182620;
+      --node-start-bg: #222318;
+      --node-excursion-bg: #132822;
+      --radius: 16px;
+    }
+
+    /* Crisp Soothing Light Theme */
+    html[data-theme="light"] {
+      --bg: #f3f6f4;
       --surface: #ffffff;
-      --surface-alt: #f0f4f2;
+      --surface-elevated: #ffffff;
+      --surface-alt: #ebf1ee;
+      --nav-bg: rgba(243, 246, 244, 0.94);
       --primary: #14533c;
-      --primary-light: #e6f2ed;
-      --primary-hover: #0e3d2c;
-      --accent: #c97a2b;
-      --accent-light: #fdf3e7;
-      --text: #18231e;
-      --text-muted: #55655e;
-      --border: #dce4e0;
-      --shadow: 0 4px 20px rgba(20, 83, 60, 0.06);
-      --radius: 14px;
+      --primary-deep: #0e3b2c;
+      --primary-badge-bg: #14533c;
+      --primary-badge-text: #ffffff;
+      --primary-light: #e4f0eb;
+      --primary-border: #bedfd1;
+      --accent: #b86e24;
+      --accent-light: #fbf2e6;
+      --accent-border: #efd0aa;
+      --accent-text: #5c3710;
+      --tip-text: #123d2d;
+      --text: #18241f;
+      --text-muted: #4d5f57;
+      --border: #d9e2dd;
+      --shadow: 0 4px 22px rgba(14, 59, 44, 0.06);
+      --node-bg: #f7faf8;
+      --node-start-bg: #fffcf6;
+      --node-excursion-bg: #f2faf6;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,8 +70,9 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     h1, h2, h3, h4 {
@@ -39,92 +80,124 @@
       line-height: 1.25;
     }
 
+    /* 1. Full-Width Edge-to-Edge Hero Header */
+    .hero {
+      width: 100%;
+      background: linear-gradient(135deg, #0d2b20 0%, #154734 55%, #1d5d45 100%);
+      color: #ffffff;
+      padding: 40px 20px 44px;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.22);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-topo-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.14;
+    }
+
+    .hero-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
     .container {
       max-width: 1060px;
       margin: 0 auto;
-      padding: 24px 18px 80px;
-    }
-
-    /* 1. Hero Header (Original 4-Pill Summary Preserved) */
-    .hero {
-      background: linear-gradient(135deg, #103f2e 0%, #1d684c 60%, #277c5c 100%);
-      color: #ffffff;
-      border-radius: 20px;
-      padding: 32px 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 12px 32px rgba(16, 63, 46, 0.18);
-      position: relative;
-      overflow: hidden;
+      padding: 24px 20px 84px;
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(6px);
-      padding: 5px 12px;
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      color: #ecfdf5;
     }
 
     .hero h1 {
-      font-size: clamp(24px, 4vw, 34px);
+      font-size: clamp(25px, 4.2vw, 36px);
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+      color: #ffffff;
     }
 
     .hero-sub {
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 15px;
-      max-width: 720px;
-      margin-bottom: 22px;
+      color: rgba(241, 246, 243, 0.92);
+      font-size: 15.5px;
+      max-width: 740px;
+      margin-bottom: 24px;
     }
 
     .hero-meta {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .meta-pill {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      padding: 11px 14px;
+      background: rgba(11, 24, 19, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 13px 16px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .meta-pill:hover {
+      background: rgba(11, 24, 19, 0.56);
+      border-color: rgba(52, 211, 153, 0.45);
     }
 
     .meta-pill span {
       display: block;
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      opacity: 0.82;
-      margin-bottom: 2px;
+      letter-spacing: 0.06em;
+      color: #a7f3d0;
+      margin-bottom: 3px;
+      font-weight: 600;
     }
 
     .meta-pill strong {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
+      color: #ffffff;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      align-items: center;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
-      border-radius: 10px;
+      padding: 11px 18px;
+      border-radius: 11px;
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
@@ -134,16 +207,17 @@
 
     .btn-white {
       background: #ffffff;
-      color: var(--primary);
+      color: #0d2b20;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
 
     .btn-white:hover {
-      background: #f0f7f4;
+      background: #ecfdf5;
       transform: translateY(-1px);
     }
 
     .btn-glass {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
@@ -152,46 +226,80 @@
       background: rgba(255, 255, 255, 0.24);
     }
 
-    /* 2. Navigation Tabs */
+    .btn-theme {
+      background: rgba(11, 24, 19, 0.55);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      margin-left: auto;
+    }
+
+    .btn-theme:hover {
+      background: rgba(11, 24, 19, 0.78);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 640px) {
+      .btn-theme { margin-left: 0; }
+    }
+
+    /* 2. Sticky Navigation Tabs */
+    .nav-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+
     .nav-tabs {
+      max-width: 1060px;
+      margin: 0 auto;
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .tab-btn {
       background: transparent;
-      border: none;
-      padding: 10px 16px;
-      font-size: 14px;
+      border: 1px solid transparent;
+      padding: 9px 15px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
       border-radius: 10px;
       white-space: nowrap;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
     .tab-btn:hover {
-      background: var(--surface-alt);
+      background: var(--surface);
       color: var(--text);
+      border-color: var(--border);
     }
 
     .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
+      background: var(--primary-badge-bg);
+      color: var(--primary-badge-text);
+      font-weight: 700;
+      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.25);
     }
 
-    /* 3. Dedicated Graphical Road Circuit & Route Map Card */
+    /* 3. Dedicated Graphical "Visual Route & Road Circuit" Section */
     .circuit-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 20px 16px;
-      margin-bottom: 28px;
+      padding: 22px 22px 18px;
+      margin-bottom: 30px;
       box-shadow: var(--shadow);
     }
 
@@ -201,11 +309,11 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .circuit-title-wrap h2 {
-      font-size: 18px;
+      font-size: 18.5px;
       font-weight: 700;
       color: var(--primary);
       display: flex;
@@ -214,7 +322,7 @@
     }
 
     .circuit-title-wrap p {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -227,7 +335,7 @@
       font-weight: 600;
       color: var(--text-muted);
       background: var(--surface-alt);
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
     }
@@ -254,14 +362,14 @@
       overflow-x: auto;
       padding: 6px 2px 10px;
       scrollbar-width: thin;
-      scrollbar-color: #c2d1ca transparent;
+      scrollbar-color: var(--border) transparent;
     }
 
     .route-scroll-wrap::-webkit-scrollbar {
       height: 6px;
     }
     .route-scroll-wrap::-webkit-scrollbar-thumb {
-      background: #c2d1ca;
+      background: var(--border);
       border-radius: 999px;
     }
 
@@ -273,32 +381,32 @@
 
     .stop-node {
       flex: 0 0 124px;
-      background: var(--surface-alt);
+      background: var(--node-bg);
       color: var(--text);
-      border-radius: 12px;
-      padding: 11px 9px;
+      border-radius: 13px;
+      padding: 12px 9px;
       text-align: center;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       border: 1.5px solid var(--border);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
     .stop-node:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(20, 83, 60, 0.08);
+      border-color: var(--primary);
     }
 
     .stop-node.start-end {
-      border-color: #e6b87d;
-      background: #fffaf3;
+      border-color: var(--accent-border);
+      background: var(--node-start-bg);
     }
 
     .stop-node.excursion {
       border-style: dashed;
-      border-color: #5ca889;
-      background: #f3faf7;
+      border-color: var(--primary-border);
+      background: var(--node-excursion-bg);
     }
 
     .stop-icon {
@@ -335,7 +443,7 @@
 
     .stop-stay.amber {
       background: var(--accent-light);
-      color: #9a5816;
+      color: var(--accent);
     }
 
     .leg-connector {
@@ -363,14 +471,14 @@
 
     .leg-mode-pill.flight {
       background: var(--accent-light);
-      color: #8c4d0f;
-      border: 1px solid #f2cfa8;
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
     }
 
     .leg-mode-pill.road {
       background: var(--primary-light);
       color: var(--primary);
-      border: 1px solid #bce0d1;
+      border: 1px solid var(--primary-border);
     }
 
     .leg-line-graphic {
@@ -416,20 +524,20 @@
     }
 
     .section-block {
-      margin-bottom: 32px;
+      margin-bottom: 34px;
     }
 
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 15px;
       flex-wrap: wrap;
       gap: 8px;
     }
 
     .section-header h2 {
-      font-size: 20px;
+      font-size: 20.5px;
       font-weight: 700;
       color: var(--primary);
     }
@@ -443,20 +551,20 @@
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       box-shadow: var(--shadow);
     }
 
@@ -474,12 +582,12 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
     }
 
-    .tag-green { background: var(--primary-light); color: var(--primary); }
-    .tag-amber { background: var(--accent-light); color: #9a5816; }
+    .tag-green { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+    .tag-amber { background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-border); }
 
     /* Flight Route Visual */
     .flight-route {
@@ -487,6 +595,7 @@
       align-items: center;
       justify-content: space-between;
       background: var(--surface-alt);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px 16px;
       margin: 12px 0;
@@ -562,6 +671,7 @@
     .copy-chip:hover {
       border-color: var(--primary);
       background: var(--primary-light);
+      color: var(--primary);
     }
 
     .detail-list {
@@ -571,7 +681,7 @@
     }
 
     .detail-list li {
-      padding: 6px 0;
+      padding: 7px 0;
       border-bottom: 1px dashed var(--border);
       display: flex;
       justify-content: space-between;
@@ -580,78 +690,123 @@
 
     .detail-list li:last-child { border-bottom: none; }
     .detail-list .lbl { color: var(--text-muted); }
-    .detail-list .val { font-weight: 600; text-align: right; }
+    .detail-list .val { font-weight: 600; text-align: right; color: var(--text); }
 
     .note-box {
-      margin-top: 12px;
+      margin-top: 13px;
       background: var(--accent-light);
-      border-left: 3px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 0 8px 8px 0;
+      border-left: 3.5px solid var(--accent);
+      padding: 11px 13px;
+      border-radius: 0 9px 9px 0;
       font-size: 12.5px;
-      color: #5c3710;
+      color: var(--accent-text);
     }
 
     .tip-box {
-      margin-top: 12px;
+      margin-top: 13px;
       background: var(--primary-light);
-      border-left: 3px solid var(--primary);
-      padding: 10px 12px;
-      border-radius: 0 8px 8px 0;
+      border-left: 3.5px solid var(--primary);
+      padding: 11px 13px;
+      border-radius: 0 9px 9px 0;
       font-size: 12.5px;
-      color: #123d2d;
+      color: var(--tip-text);
     }
 
-    /* Day-by-Day Accordion Cards */
+    /* 4. High-Contrast Day Cards with Dedicated Scenic Banner Strip Above Header */
     .day-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      margin-bottom: 14px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow);
       overflow: hidden;
+      transition: border-color 0.18s ease;
     }
 
+    .day-card:hover {
+      border-color: var(--primary-border);
+    }
+
+    /* Text-Free Scenic Landscape Strip at top of each Day Card */
+    .day-scenic-strip {
+      position: relative;
+      width: 100%;
+      height: 88px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .day-scenic-strip svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scenic-caption {
+      position: absolute;
+      left: 14px;
+      bottom: 10px;
+      background: rgba(10, 18, 15, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 7px;
+      pointer-events: none;
+    }
+
+    /* Clean Solid-Background Day Header Row (Zero background artwork collision!) */
     .day-header {
-      padding: 18px 20px;
+      background: var(--surface-elevated);
+      padding: 18px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       cursor: pointer;
       user-select: none;
-      background: var(--surface);
-      transition: background 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     .day-header:hover {
-      background: #fafcfb;
+      background: var(--surface-alt);
     }
 
     .day-title-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 15px;
     }
 
     .day-num {
-      background: var(--primary);
-      color: #ffffff;
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      background: var(--primary-badge-bg);
+      color: var(--primary-badge-text);
+      width: 54px;
+      height: 54px;
+      border-radius: 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
-    .day-num small { font-size: 10px; text-transform: uppercase; opacity: 0.85; }
+    .day-num.amber-badge {
+      background: #fbbf24;
+      color: #1f1402;
+    }
+
+    .day-num small { font-size: 10px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em; opacity: 0.9; }
     .day-num strong { font-size: 16px; font-weight: 800; line-height: 1.1; }
 
-    .day-heading h3 { font-size: 16.5px; font-weight: 700; }
-    .day-heading p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .day-heading h3 { font-size: 17px; font-weight: 700; color: var(--text); }
+    .day-heading p { font-size: 13px; color: var(--text-muted); margin-top: 3px; font-weight: 500; }
 
     .day-badges {
       display: flex;
@@ -662,7 +817,8 @@
 
     .weather-pill {
       background: var(--surface-alt);
-      padding: 5px 10px;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
@@ -670,8 +826,16 @@
     }
 
     .chevron {
-      font-size: 18px;
-      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: var(--primary);
       transition: transform 0.2s ease;
     }
 
@@ -681,8 +845,9 @@
 
     .day-body {
       display: none;
-      padding: 0 20px 20px;
+      padding: 6px 22px 22px;
       border-top: 1px solid var(--border);
+      background: var(--surface);
     }
 
     .day-card.open .day-body {
@@ -692,7 +857,7 @@
     .timeline {
       margin-top: 16px;
       padding-left: 18px;
-      border-left: 2px solid var(--primary-light);
+      border-left: 2px solid var(--primary-border);
     }
 
     .tl-item {
@@ -711,6 +876,7 @@
       position: absolute;
       left: -24px;
       top: 6px;
+      box-shadow: 0 0 0 3px var(--primary-light);
     }
 
     .tl-time {
@@ -725,6 +891,7 @@
       font-size: 14.5px;
       font-weight: 700;
       margin: 2px 0;
+      color: var(--text);
     }
 
     .tl-desc {
@@ -741,6 +908,7 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
       cursor: pointer;
+      color: var(--text);
     }
 
     .checklist-item:last-child { border-bottom: none; }
@@ -764,17 +932,17 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #18231e;
-      color: #ffffff;
+      background: #10b981;
+      color: #042419;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s ease;
       z-index: 999;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .toast.show {
@@ -784,25 +952,38 @@
 
     /* Print Styles */
     @media print {
-      body { background: #ffffff; }
+      body { background: #ffffff !important; color: #18241f !important; }
       .hero { background: #14533c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .stop-node, .leg-mode-pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .day-scenic-strip, .stop-node, .leg-mode-pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .route-track { min-width: 100%; }
-      .hero-actions, .nav-tabs, .copy-chip, .chevron { display: none !important; }
+      .hero-actions, .nav-bar-wrap, .copy-chip, .chevron { display: none !important; }
       .day-card .day-body { display: block !important; }
       .section-block, .circuit-card { display: block !important; page-break-inside: avoid; }
-      .card, .day-card, .circuit-card { box-shadow: none; border: 1px solid #ccc; }
+      .card, .day-card, .circuit-card { background: #ffffff !important; box-shadow: none; border: 1px solid #ccc; }
+      .day-header { background: #ffffff !important; }
+      .day-heading h3 { color: #18241f !important; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- 1. Hero Header with Original 4-Pill Summary Grid -->
-    <header class="hero">
-      <div class="hero-badge">Dec 22 – Dec 27, 2026 • 6 Days / 5 Nights</div>
-      <h1>Northeast India Expedition: Guwahati, Pobitora & Shillong</h1>
-      <p class="hero-sub">Consolidated flights, confirmed hotels, transit times, winter weather advisories, and local sightseeing rules for Rajneesh, Anjali & Shreya.</p>
 
+  <!-- 1. FULL-WIDTH EDGE-TO-EDGE HERO BANNER -->
+  <header class="hero">
+    <svg class="hero-topo-bg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-50,320 C220,250 380,380 650,290 C920,200 1050,340 1260,260" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      <path d="M-50,260 C240,180 410,320 680,230 C950,140 1060,280 1260,190" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+      <path d="M-50,200 C260,110 430,260 710,160 C980,70 1080,210 1260,120" fill="none" stroke="#ffffff" stroke-width="1"/>
+      <path d="M-50,130 C280,50 460,190 740,95 C1000,15 1100,140 1260,55" fill="none" stroke="#ffffff" stroke-width="0.9"/>
+      <circle cx="980" cy="80" r="110" fill="none" stroke="#ffffff" stroke-width="1"/>
+      <circle cx="980" cy="80" r="165" fill="none" stroke="#ffffff" stroke-width="0.8"/>
+    </svg>
+
+    <div class="hero-inner">
+      <div class="hero-badge">Dec 22 – Dec 27, 2026 • 6 Days / 5 Nights</div>
+      <h1>Northeast India Expedition: Guwahati, Pobitora &amp; Shillong</h1>
+      <p class="hero-sub">Consolidated flights, confirmed hotels, transit times, winter weather advisories, and local sightseeing rules for Rajneesh, Anjali &amp; Shreya.</p>
+
+      <!-- Original 4-Pill Summary Grid -->
       <div class="hero-meta">
         <div class="meta-pill">
           <span>Travellers</span>
@@ -813,12 +994,12 @@
           <strong>BLR → GAU → Pobitora → Shillong → BLR</strong>
         </div>
         <div class="meta-pill">
-          <span>Season & Temp</span>
+          <span>Season &amp; Temp</span>
           <strong>Crisp Winter (7°C – 22°C)</strong>
         </div>
         <div class="meta-pill">
           <span>Primary Transit</span>
-          <strong>Private SUV Cab (~495 km road circuit)</strong>
+          <strong>Private SUV Cab (~495 km total)</strong>
         </div>
       </div>
 
@@ -826,29 +1007,36 @@
         <button class="btn btn-white" onclick="copyShareSummary()">📋 Copy WhatsApp / Group Summary</button>
         <button class="btn btn-glass" onclick="expandAllDays()">↕ Expand / Collapse All Days</button>
         <button class="btn btn-glass" onclick="window.print()">🖨 Print / Save as PDF</button>
+        <button class="btn btn-theme" id="themeToggleBtn" onclick="toggleTheme()">☀️ Light Mode</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- 2. Filter Navigation Tabs -->
+  <!-- 2. STICKY NAVIGATION TABS -->
+  <div class="nav-bar-wrap">
     <nav class="nav-tabs" id="navTabs">
       <button class="tab-btn active" onclick="filterView('all', this)">All Details</button>
-      <button class="tab-btn" onclick="filterView('route', this)">🗺 Route & Circuit</button>
+      <button class="tab-btn" onclick="filterView('route', this)">🗺 Route &amp; Circuit</button>
       <button class="tab-btn" onclick="filterView('flights', this)">✈ Flights (2)</button>
       <button class="tab-btn" onclick="filterView('hotels', this)">🏨 Hotels (3)</button>
       <button class="tab-btn" onclick="filterView('itinerary', this)">🗓 Day-by-Day Plan</button>
-      <button class="tab-btn" onclick="filterView('guidance', this)">🧭 Travel & Packing Guide</button>
+      <button class="tab-btn" onclick="filterView('guidance', this)">🧭 Travel &amp; Packing Guide</button>
     </nav>
+  </div>
 
-    <!-- 3. Dedicated Graphical "Visual Route & Road Circuit" Section -->
+  <!-- MAIN CONTENT CONTAINER -->
+  <div class="container">
+
+    <!-- 3. DEDICATED GRAPHICAL "VISUAL ROUTE & ROAD CIRCUIT" SECTION -->
     <section class="circuit-card section-block" data-section="route">
       <div class="circuit-header">
         <div class="circuit-title-wrap">
-          <h2>🗺 Visual Route & Road Circuit</h2>
-          <p>Stop-by-stop journey showing stay nights, transit mode, distance & travel duration for every leg</p>
+          <h2>🗺 Visual Route &amp; Road Circuit</h2>
+          <p>Stop-by-stop journey showing stay nights, transit mode, distance &amp; travel duration for every leg</p>
         </div>
         <div class="route-legend">
           <span class="legend-item"><span class="legend-line-flight"></span> Flight (Air India Express)</span>
-          <span class="legend-item"><span class="legend-line-road"></span> Private SUV Cab (~495 km road circuit)</span>
+          <span class="legend-item"><span class="legend-line-road"></span> Private SUV Cab (~495 km total)</span>
         </div>
       </div>
 
@@ -893,7 +1081,7 @@
             <div>
               <div class="stop-icon">🦏</div>
               <div class="stop-code">Pobitora</div>
-              <div class="stop-sub">Rhino & River Retreat</div>
+              <div class="stop-sub">Rhino &amp; River Retreat</div>
             </div>
             <div class="stop-stay">1 Night • 23 Dec</div>
           </div>
@@ -927,7 +1115,7 @@
             <div>
               <div class="stop-icon">🛶</div>
               <div class="stop-code">Dawki / Sohra</div>
-              <div class="stop-sub">Umngot & Mawlynnong</div>
+              <div class="stop-sub">Umngot &amp; Mawlynnong</div>
             </div>
             <div class="stop-stay">Day Trip • 26 Dec</div>
           </div>
@@ -959,7 +1147,7 @@
       </div>
     </section>
 
-    <!-- 4. Confirmed Flights Section -->
+    <!-- 4. CONFIRMED FLIGHTS SECTION -->
     <section class="section-block" data-section="flights">
       <div class="section-header">
         <h2>Confirmed Flights — Air India Express</h2>
@@ -1049,7 +1237,7 @@
       </div>
     </section>
 
-    <!-- 5. Confirmed Accommodations Section -->
+    <!-- 5. CONFIRMED ACCOMMODATIONS SECTION -->
     <section class="section-block" data-section="hotels">
       <div class="section-header">
         <h2>Confirmed Accommodations (5 Nights Total)</h2>
@@ -1084,7 +1272,7 @@
           <div class="card-top">
             <div>
               <span class="tag tag-amber">Night 2 • 23–24 Dec</span>
-              <h3 style="margin-top:8px;">Rhino & River Wildlife Retreat & Spa</h3>
+              <h3 style="margin-top:8px;">Rhino &amp; River Wildlife Retreat &amp; Spa</h3>
             </div>
             <button class="copy-chip" onclick="copyText('45951431623810179243', 'Rhino & River ID')">ID 📋</button>
           </div>
@@ -1114,7 +1302,7 @@
           <ul class="detail-list">
             <li><span class="lbl">Check-in / Out</span><span class="val">24 Dec 3:00 PM → 27 Dec 12:00 PM</span></li>
             <li><span class="lbl">Room Type</span><span class="val">Superior Guest Room, 2 Twin, City View</span></li>
-            <li><span class="lbl">Parking</span><span class="val">Complimentary Valet & On-site</span></li>
+            <li><span class="lbl">Parking</span><span class="val">Complimentary Valet &amp; On-site</span></li>
             <li><span class="lbl">Hotel Phone</span><span class="val">+91 364 230 0600</span></li>
             <li><span class="lbl">Distance from Pobitora</span><span class="val">~135 km (3.5 – 4 hrs drive)</span></li>
           </ul>
@@ -1125,20 +1313,41 @@
       </div>
     </section>
 
-    <!-- 6. Enriched Day-by-Day Itinerary Section -->
+    <!-- 6. ENRICHED DAY-BY-DAY ITINERARY (SEPARATED SCENIC BANNER STRIP + SOLID HIGH-CONTRAST HEADER) -->
     <section class="section-block" data-section="itinerary">
       <div class="section-header">
         <h2>Enriched Day-by-Day Itinerary</h2>
-        <p>Click any day to expand timings, transit guidance & local tips</p>
+        <p>Click any day header to expand or collapse timings, transit guidance &amp; local tips</p>
       </div>
 
-      <!-- Day 1 -->
+      <!-- DAY 1: Guwahati & Brahmaputra Sunset -->
       <div class="day-card open">
+        <div class="day-scenic-strip" onclick="toggleDay(this.nextElementSibling)">
+          <svg viewBox="0 0 1000 88" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyDay1" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1a2639"/>
+                <stop offset="55%" stop-color="#6b3e2e"/>
+                <stop offset="100%" stop-color="#d97736"/>
+              </linearGradient>
+            </defs>
+            <rect width="1000" height="88" fill="url(#skyDay1)"/>
+            <circle cx="830" cy="40" r="24" fill="#fbbf24" opacity="0.88"/>
+            <path d="M0,62 Q220,34 450,58 Q680,32 880,55 L1000,45 L1000,88 L0,88 Z" fill="#1b3a34"/>
+            <ellipse cx="760" cy="64" rx="44" ry="9" fill="#0f2924"/>
+            <line x1="480" y1="18" x2="960" y2="38" stroke="#fde68a" stroke-width="1.2" opacity="0.65"/>
+            <rect x="720" y="26" width="14" height="8" rx="2" fill="#fbbf24"/>
+            <path d="M0,68 Q250,62 500,68 T1000,68 L1000,88 L0,88 Z" fill="#134e4a"/>
+            <path d="M0,78 Q250,74 500,78 T1000,78 L1000,88 L0,88 Z" fill="#0d3b38"/>
+          </svg>
+          <span class="scenic-caption">📍 Brahmaputra Riverfront &amp; Ropeway • Guwahati, Assam</span>
+        </div>
+
         <div class="day-header" onclick="toggleDay(this)">
           <div class="day-title-group">
             <div class="day-num"><small>Tue</small><strong>22 Dec</strong></div>
             <div class="day-heading">
-              <h3>Bengaluru → Guwahati • Kamakhya Temple & Brahmaputra Ropeway</h3>
+              <h3>Bengaluru → Guwahati • Kamakhya Temple &amp; Brahmaputra Ropeway</h3>
               <p>Flight IX-2881 (06:10–09:20) • Stay: Novotel Guwahati GS Road</p>
             </div>
           </div>
@@ -1147,11 +1356,12 @@
             <span class="chevron">▾</span>
           </div>
         </div>
+
         <div class="day-body">
           <div class="timeline">
             <div class="tl-item">
-              <div class="tl-time">06:10 – 09:20 • Flight & Airport Transfer</div>
-              <div class="tl-title">Land at Guwahati (GAU T2) & Meet Private Cab</div>
+              <div class="tl-time">06:10 – 09:20 • Flight &amp; Airport Transfer</div>
+              <div class="tl-title">Land at Guwahati (GAU T2) &amp; Meet Private Cab</div>
               <div class="tl-desc">Drive ~28 km (50–65 mins depending on Jalukbari traffic) into city. Request early luggage drop at Novotel GS Road (official check-in 2:00 PM).</div>
             </div>
             <div class="tl-item">
@@ -1166,21 +1376,43 @@
             </div>
             <div class="tl-item">
               <div class="tl-time">Evening • Relax</div>
-              <div class="tl-title">Happy Hours at Novotel & Assamese Thali Dinner</div>
+              <div class="tl-title">Happy Hours at Novotel &amp; Assamese Thali Dinner</div>
               <div class="tl-desc">Enjoy your Superior Suite Happy Hours at Novotel, or try authentic Assamese cuisine nearby at Khorikaa or Michinga on GS Road.</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Day 2 -->
+      <!-- DAY 2: Pobitora Grasslands & One-Horned Rhino -->
       <div class="day-card open">
+        <div class="day-scenic-strip" onclick="toggleDay(this.nextElementSibling)">
+          <svg viewBox="0 0 1000 88" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyDay2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1b3022"/>
+                <stop offset="55%" stop-color="#3c5e36"/>
+                <stop offset="100%" stop-color="#a37c36"/>
+              </linearGradient>
+            </defs>
+            <rect width="1000" height="88" fill="url(#skyDay2)"/>
+            <circle cx="885" cy="30" r="20" fill="#fde047" opacity="0.72"/>
+            <path d="M0,56 Q320,36 650,52 T1000,44 L1000,88 L0,88 Z" fill="#234229"/>
+            <!-- Greater One-Horned Rhino Silhouette -->
+            <g transform="translate(765, 31) scale(0.76)" fill="#0f2113">
+              <path d="M18,48 L18,32 Q20,16 42,14 L68,14 Q86,15 95,24 L108,22 L113,12 L117,23 L123,28 L116,36 L102,38 L100,48 L91,48 L91,39 L40,39 L38,48 Z"/>
+            </g>
+            <path d="M0,66 Q300,58 600,66 T1000,62 L1000,88 L0,88 Z" fill="#2e5932"/>
+            <path d="M715,82 L721,54 L727,82 M734,82 L739,50 L744,82 M875,82 L881,48 L887,82 M895,82 L901,54 L907,82" stroke="#163319" stroke-width="2.2" fill="none"/>
+          </svg>
+          <span class="scenic-caption">📍 Pobitora Wildlife Sanctuary • Morigaon, Assam</span>
+        </div>
+
         <div class="day-header" onclick="toggleDay(this)">
           <div class="day-title-group">
             <div class="day-num"><small>Wed</small><strong>23 Dec</strong></div>
             <div class="day-heading">
               <h3>Guwahati → Pobitora Wildlife Sanctuary (One-Horned Rhino Safari)</h3>
-              <p>Road Transfer (~50 km / 1.5–2 hrs) • Stay: Rhino & River Wildlife Retreat</p>
+              <p>Road Transfer (~50 km / 1.5–2 hrs) • Stay: Rhino &amp; River Wildlife Retreat</p>
             </div>
           </div>
           <div class="day-badges">
@@ -1188,6 +1420,7 @@
             <span class="chevron">▾</span>
           </div>
         </div>
+
         <div class="day-body">
           <div class="timeline">
             <div class="tl-item">
@@ -1196,8 +1429,8 @@
               <div class="tl-desc">Take the Panikhaiti – Chandrapur – Mayong route (~50 km, 1.5 to 2 hrs). The final stretch passes through lush rural wetlands and villages.</div>
             </div>
             <div class="tl-item">
-              <div class="tl-time">12:00 – 13:30 • Check-in & Lunch</div>
-              <div class="tl-title">Check into Rhino & River Wildlife Retreat & Spa</div>
+              <div class="tl-time">12:00 – 13:30 • Check-in &amp; Lunch</div>
+              <div class="tl-title">Check into Rhino &amp; River Wildlife Retreat &amp; Spa</div>
               <div class="tl-desc">Your package includes Lunch, Hi-Tea, Dinner, Breakfast, plus One Signature Experience. Confirm your jeep safari slot immediately upon arrival.</div>
             </div>
             <div class="tl-item">
@@ -1207,20 +1440,49 @@
             </div>
             <div class="tl-item">
               <div class="tl-time">16:30 Onwards • Resort Evening</div>
-              <div class="tl-title">Hi-Tea, Resort Signature Experience & Bonfire Dinner</div>
+              <div class="tl-title">Hi-Tea, Resort Signature Experience &amp; Bonfire Dinner</div>
               <div class="tl-desc">Temperatures drop quickly after dusk (~4:35 PM) near the Kolong River—wear warm fleece layers for dinner.</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Day 3 -->
+      <!-- DAY 3: Umiam Lake & Shillong Pine Hills -->
       <div class="day-card open">
+        <div class="day-scenic-strip" onclick="toggleDay(this.nextElementSibling)">
+          <svg viewBox="0 0 1000 88" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyDay3" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#132536"/>
+                <stop offset="55%" stop-color="#1e4258"/>
+                <stop offset="100%" stop-color="#2c5e6e"/>
+              </linearGradient>
+            </defs>
+            <rect width="1000" height="88" fill="url(#skyDay3)"/>
+            <path d="M0,62 Q280,28 560,56 L1000,32 L1000,88 L0,88 Z" fill="#173b3a"/>
+            <!-- Khasi Pine Silhouettes -->
+            <g fill="#0c2625">
+              <polygon points="840,22 825,60 855,60"/>
+              <polygon points="840,12 829,40 851,40"/>
+              <polygon points="882,28 868,62 896,62"/>
+              <polygon points="882,16 872,44 892,44"/>
+              <polygon points="926,20 910,60 942,60"/>
+              <polygon points="926,10 914,38 938,38"/>
+            </g>
+            <!-- Umiam Lake Waters -->
+            <rect x="0" y="62" width="1000" height="26" fill="#164e63"/>
+            <circle cx="720" cy="20" r="2" fill="#fde047"/>
+            <circle cx="765" cy="14" r="1.6" fill="#fde047"/>
+            <circle cx="792" cy="27" r="1.8" fill="#fde047"/>
+          </svg>
+          <span class="scenic-caption">📍 Umiam Lake (Barapani) &amp; Pine Hills • Shillong, Meghalaya</span>
+        </div>
+
         <div class="day-header" onclick="toggleDay(this)">
           <div class="day-title-group">
             <div class="day-num"><small>Thu</small><strong>24 Dec</strong></div>
             <div class="day-heading">
-              <h3>Pobitora → Shillong ("Scotland of the East") & Christmas Eve</h3>
+              <h3>Pobitora → Shillong ("Scotland of the East") &amp; Christmas Eve</h3>
               <p>Road Transfer (~135 km / 3.5–4 hrs) • Stay: Courtyard by Marriott Shillong</p>
             </div>
           </div>
@@ -1229,11 +1491,12 @@
             <span class="chevron">▾</span>
           </div>
         </div>
+
         <div class="day-body">
           <div class="timeline">
             <div class="tl-item">
-              <div class="tl-time">07:30 – 10:30 • Optional Morning Safari & Breakfast</div>
-              <div class="tl-title">Morning Jeep Safari (if skipped on Day 2) & Checkout</div>
+              <div class="tl-time">07:30 – 10:30 • Optional Morning Safari &amp; Breakfast</div>
+              <div class="tl-title">Morning Jeep Safari (if skipped on Day 2) &amp; Checkout</div>
               <div class="tl-desc">Enjoy breakfast at the retreat and check out by 11:00 AM – 12:00 PM to begin the uphill drive into Meghalaya.</div>
             </div>
             <div class="tl-item">
@@ -1248,20 +1511,38 @@
             </div>
             <div class="tl-item">
               <div class="tl-time">18:00 Onwards • Christmas Eve Festivities</div>
-              <div class="tl-title">Police Bazar Christmas Lights & Cathedral Midnight Atmosphere</div>
+              <div class="tl-title">Police Bazar Christmas Lights &amp; Cathedral Midnight Atmosphere</div>
               <div class="tl-desc">Shillong celebrates Christmas with extraordinary enthusiasm—expect illuminated streets, carol choirs, and festive lights around Police Bazar and Cathedral of Mary Help of Christians (Laitumkhrah).</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Day 4 -->
+      <!-- DAY 4: Laitlum Canyons & Mist -->
       <div class="day-card open">
+        <div class="day-scenic-strip" onclick="toggleDay(this.nextElementSibling)">
+          <svg viewBox="0 0 1000 88" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyDay4" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#172d28"/>
+                <stop offset="55%" stop-color="#274e44"/>
+                <stop offset="100%" stop-color="#3c6e60"/>
+              </linearGradient>
+            </defs>
+            <rect width="1000" height="88" fill="url(#skyDay4)"/>
+            <polygon points="380,88 550,24 720,88" fill="#173d32"/>
+            <polygon points="620,88 810,16 1000,76 1000,88" fill="#102e25"/>
+            <ellipse cx="700" cy="58" rx="180" ry="11" fill="#d1fae5" opacity="0.28"/>
+            <ellipse cx="870" cy="70" rx="140" ry="10" fill="#d1fae5" opacity="0.22"/>
+          </svg>
+          <span class="scenic-caption">📍 Laitlum Canyons ("End of Hills") • East Khasi Hills</span>
+        </div>
+
         <div class="day-header" onclick="toggleDay(this)">
           <div class="day-title-group">
-            <div class="day-num"><small>Fri</small><strong>25 Dec</strong></div>
+            <div class="day-num amber-badge"><small>Fri</small><strong>25 Dec</strong></div>
             <div class="day-heading">
-              <h3>Christmas Day in Shillong: Laitlum Canyons, Ward's Lake & Cafe Culture</h3>
+              <h3>Christmas Day in Shillong: Laitlum Canyons, Ward's Lake &amp; Cafe Culture</h3>
               <p>Local Sightseeing (Light Pace) • Stay: Courtyard by Marriott Shillong</p>
             </div>
           </div>
@@ -1270,6 +1551,7 @@
             <span class="chevron">▾</span>
           </div>
         </div>
+
         <div class="day-body">
           <div class="timeline">
             <div class="tl-item">
@@ -1279,12 +1561,12 @@
             </div>
             <div class="tl-item">
               <div class="tl-time">13:00 – 15:00 • Afternoon Stroll</div>
-              <div class="tl-title">Elephant Falls & Shillong Peak Viewpoint</div>
+              <div class="tl-title">Elephant Falls &amp; Shillong Peak Viewpoint</div>
               <div class="tl-desc">Three-tiered waterfall on the outskirts of Shillong (easy paved steps). Note: Shillong Peak sits inside an Air Force base—carry original Govt ID and check if open on Christmas Day.</div>
             </div>
             <div class="tl-item">
               <div class="tl-time">16:00 – 20:00 • Christmas Evening</div>
-              <div class="tl-title">Ward's Lake & Live Music Dinner</div>
+              <div class="tl-title">Ward's Lake &amp; Live Music Dinner</div>
               <div class="tl-desc">Walk around wooden bridges at Ward's Lake, then head to Laitumkhrah for dinner and live acoustic music (book ahead for Dec 25 dinner at Courtyard Marriott or Dylan's Cafe).</div>
             </div>
           </div>
@@ -1294,13 +1576,35 @@
         </div>
       </div>
 
-      <!-- Day 5 -->
+      <!-- DAY 5: Dawki Crystal Umngot River & Living Root Bridge -->
       <div class="day-card open">
+        <div class="day-scenic-strip" onclick="toggleDay(this.nextElementSibling)">
+          <svg viewBox="0 0 1000 88" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyDay5" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#112b2a"/>
+                <stop offset="55%" stop-color="#154d4a"/>
+                <stop offset="100%" stop-color="#0d9488"/>
+              </linearGradient>
+            </defs>
+            <rect width="1000" height="88" fill="url(#skyDay5)"/>
+            <path d="M540,88 L620,22 L720,60 L720,88 Z" fill="#133834"/>
+            <path d="M860,88 L930,18 L1000,34 L1000,88 Z" fill="#0e2b28"/>
+            <!-- Living Root Bridge Arch -->
+            <path d="M670,54 Q800,32 930,54" fill="none" stroke="#a7f3d0" stroke-width="3.5" opacity="0.65"/>
+            <!-- Crystal Umngot River -->
+            <path d="M0,62 Q350,56 700,62 T1000,60 L1000,88 L0,88 Z" fill="#14b8a6" opacity="0.55"/>
+            <!-- Boat Silhouette -->
+            <path d="M775,68 Q806,77 838,68 L829,74 L784,74 Z" fill="#042f2e"/>
+          </svg>
+          <span class="scenic-caption">📍 Crystal Umngot River (Dawki) &amp; Riwai Living Root Bridge</span>
+        </div>
+
         <div class="day-header" onclick="toggleDay(this)">
           <div class="day-title-group">
             <div class="day-num"><small>Sat</small><strong>26 Dec</strong></div>
             <div class="day-heading">
-              <h3>Full-Day Meghalaya Excursion: Dawki & Mawlynnong OR Cherrapunji (Sohra)</h3>
+              <h3>Full-Day Meghalaya Excursion: Dawki &amp; Mawlynnong OR Cherrapunji (Sohra)</h3>
               <p>Day Trip from Shillong (~8–9 hrs round trip) • Stay: Courtyard by Marriott Shillong</p>
             </div>
           </div>
@@ -1309,32 +1613,52 @@
             <span class="chevron">▾</span>
           </div>
         </div>
+
         <div class="day-body">
           <div class="timeline">
             <div class="tl-item">
               <div class="tl-time">Option A (Recommended for Winter) • 08:00 – 17:30</div>
-              <div class="tl-title">Dawki (Umngot River) & Mawlynnong (Cleanest Village)</div>
+              <div class="tl-title">Dawki (Umngot River) &amp; Mawlynnong (Cleanest Village)</div>
               <div class="tl-desc">Drive ~82 km (2.5–3 hrs) south to Dawki. December is peak crystal-clear water season on the Umngot River—take a country boat ride where boats appear to float on air. Combine with Mawlynnong Village and the Riwai Living Root Bridge on the return loop.</div>
             </div>
             <div class="tl-item">
-              <div class="tl-time">Option B (Caves & Canyons) • 08:30 – 17:00</div>
+              <div class="tl-time">Option B (Caves &amp; Canyons) • 08:30 – 17:00</div>
               <div class="tl-title">Cherrapunji (Sohra) Circuit</div>
               <div class="tl-desc">Drive ~55 km (1.5–2 hrs) via Mawkdok Dympep Valley Viewpoint, Wei Sawdong / Nohkalikai Falls (note: waterfall volume is lighter in dry December), and Mawsmai Limestone Caves.</div>
             </div>
             <div class="tl-item">
               <div class="tl-time">19:30 • Final Night Prep</div>
-              <div class="tl-title">Dinner & Pack Bags for Early Morning Departure</div>
+              <div class="tl-title">Dinner &amp; Pack Bags for Early Morning Departure</div>
               <div class="tl-desc">Settle hotel incidentals tonight so you can check out smoothly at 08:15 AM tomorrow.</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Day 6 -->
+      <!-- DAY 6: Shillong Descent & Return Flight -->
       <div class="day-card open">
+        <div class="day-scenic-strip" onclick="toggleDay(this.nextElementSibling)">
+          <svg viewBox="0 0 1000 88" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyDay6" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#192836"/>
+                <stop offset="55%" stop-color="#354f63"/>
+                <stop offset="100%" stop-color="#b47b38"/>
+              </linearGradient>
+            </defs>
+            <rect width="1000" height="88" fill="url(#skyDay6)"/>
+            <path d="M0,88 Q280,45 580,68 T1000,52 L1000,88 Z" fill="#18362c"/>
+            <ellipse cx="730" cy="30" rx="48" ry="10" fill="#ffffff" opacity="0.24"/>
+            <ellipse cx="905" cy="22" rx="58" ry="11" fill="#ffffff" opacity="0.28"/>
+            <!-- Ascending Airplane Silhouette -->
+            <path d="M820,38 L856,26 L840,39 L852,45 L833,44 L824,52 L825,43 Z" fill="#fbbf24"/>
+          </svg>
+          <span class="scenic-caption">📍 NH-6 Mountain Descent → Guwahati Airport (GAU) → Bengaluru (BLR)</span>
+        </div>
+
         <div class="day-header" onclick="toggleDay(this)">
           <div class="day-title-group">
-            <div class="day-num"><small>Sun</small><strong>27 Dec</strong></div>
+            <div class="day-num amber-badge"><small>Sun</small><strong>27 Dec</strong></div>
             <div class="day-heading">
               <h3>Shillong → Guwahati Airport → Bengaluru</h3>
               <p>Road Transfer (~120 km / 3.5 hrs) • Flight IX-2932 (14:55–18:25)</p>
@@ -1345,11 +1669,12 @@
             <span class="chevron">▾</span>
           </div>
         </div>
+
         <div class="day-body">
           <div class="timeline">
             <div class="tl-item">
-              <div class="tl-time">07:15 – 08:15 • Breakfast & Express Checkout</div>
-              <div class="tl-title">Early Breakfast & Checkout from Courtyard by Marriott</div>
+              <div class="tl-time">07:15 – 08:15 • Breakfast &amp; Express Checkout</div>
+              <div class="tl-title">Early Breakfast &amp; Checkout from Courtyard by Marriott</div>
               <div class="tl-desc">Although standard checkout is 12:00 PM, depart by <strong>08:30 AM</strong> to build a safe 1-hour buffer for highway construction/bottlenecks near Nongpoh or Jorabat.</div>
             </div>
             <div class="tl-item">
@@ -1367,29 +1692,29 @@
       </div>
     </section>
 
-    <!-- 7. Practical Guidance & Interactive Winter Packing Checklist -->
+    <!-- 7. PRACTICAL GUIDANCE & INTERACTIVE WINTER PACKING CHECKLIST -->
     <section class="section-block" data-section="guidance">
       <div class="section-header">
-        <h2>Practical Travel Guidance & Winter Checklist</h2>
-        <p>Essential logistics for Assam & Meghalaya in late December</p>
+        <h2>Practical Travel Guidance &amp; Winter Checklist</h2>
+        <p>Essential logistics for Assam &amp; Meghalaya in late December</p>
       </div>
 
       <div class="grid-2">
         <!-- Guidance Card -->
         <div class="card">
-          <h3 style="margin-bottom:12px; color:var(--primary);">Local Logistics & Good-to-Know</h3>
+          <h3 style="margin-bottom:12px; color:var(--primary);">Local Logistics &amp; Good-to-Know</h3>
           <ul class="detail-list" style="display:block;">
             <li style="display:block; padding:8px 0;">
-              <strong>🌅 Early Sunrise & Sunset (IST):</strong> Northeast India sits far east in the IST timezone. Sunrise is around <strong>06:00 AM</strong> and sunset is around <strong>04:35 PM</strong>. Start sightseeing by 8:30–9:00 AM every day to maximize daylight.
+              <strong>🌅 Early Sunrise &amp; Sunset (IST):</strong> Northeast India sits far east in the IST timezone. Sunrise is around <strong>06:00 AM</strong> and sunset is around <strong>04:35 PM</strong>. Start sightseeing by 8:30–9:00 AM every day to maximize daylight.
             </li>
             <li style="display:block; padding:8px 0;">
               <strong>🚗 Best Way to Travel:</strong> Pre-book a dedicated Innova Crysta / SUV for the full 6-day circuit (GAU → Guwahati → Pobitora → Shillong → Day Trips → GAU). Note that Assam commercial cabs have restricted local point-to-point pickup rights inside Shillong city, so verify your driver's Meghalaya tourist permit.
             </li>
             <li style="display:block; padding:8px 0;">
-              <strong>📶 Connectivity & Cash:</strong> Airtel and Jio 4G/5G work well in Guwahati, Pobitora, and Shillong, but signal drops near Dawki/border valleys. Carry ₹5,000–₹8,000 in cash for safari fees, boat rides at Dawki, and village entry tickets.
+              <strong>📶 Connectivity &amp; Cash:</strong> Airtel and Jio 4G/5G work well in Guwahati, Pobitora, and Shillong, but signal drops near Dawki/border valleys. Carry ₹5,000–₹8,000 in cash for safari fees, boat rides at Dawki, and village entry tickets.
             </li>
             <li style="display:block; padding:8px 0;">
-              <strong>🌡 Weather Contrast:</strong> Guwahati & Pobitora are pleasant by day (20–22°C) and chilly at night (11°C). Shillong is genuinely cold (7–15°C), especially after 4:30 PM.
+              <strong>🌡 Weather Contrast:</strong> Guwahati &amp; Pobitora are pleasant by day (20–22°C) and chilly at night (11°C). Shillong is genuinely cold (7–15°C), especially after 4:30 PM.
             </li>
           </ul>
         </div>
@@ -1398,20 +1723,20 @@
         <div class="card">
           <div class="card-top">
             <div>
-              <h3>Interactive Packing & Pre-Trip Checklist</h3>
+              <h3>Interactive Packing &amp; Pre-Trip Checklist</h3>
               <p style="font-size:12.5px; color:var(--text-muted);">Tap items to check off (saved automatically in your browser)</p>
             </div>
             <button class="copy-chip" onclick="resetChecklist()">Reset</button>
           </div>
 
           <div id="checklistContainer">
-            <label class="checklist-item"><input type="checkbox" data-id="c1"><span><strong>Original Photo IDs:</strong> Aadhaar / Passport / Voter ID for all 3 travellers (required at GAU, hotels & Shillong Peak).</span></label>
-            <label class="checklist-item"><input type="checkbox" data-id="c2"><span><strong>Shillong Winter Layers:</strong> Fleece/down jacket, thermal innerwear for evenings, warm socks & beanie.</span></label>
-            <label class="checklist-item"><input type="checkbox" data-id="c3"><span><strong>Safari & Sightseeing Footwear:</strong> Comfortable closed-toe walking shoes with good grip (for caves & root bridges).</span></label>
-            <label class="checklist-item"><input type="checkbox" data-id="c4"><span><strong>Printed Confirmations:</strong> SmartBuy flight & hotel vouchers + Marriott confirmation #92632562.</span></label>
+            <label class="checklist-item"><input type="checkbox" data-id="c1"><span><strong>Original Photo IDs:</strong> Aadhaar / Passport / Voter ID for all 3 travellers (required at GAU, hotels &amp; Shillong Peak).</span></label>
+            <label class="checklist-item"><input type="checkbox" data-id="c2"><span><strong>Shillong Winter Layers:</strong> Fleece/down jacket, thermal innerwear for evenings, warm socks &amp; beanie.</span></label>
+            <label class="checklist-item"><input type="checkbox" data-id="c3"><span><strong>Safari &amp; Sightseeing Footwear:</strong> Comfortable closed-toe walking shoes with good grip (for caves &amp; root bridges).</span></label>
+            <label class="checklist-item"><input type="checkbox" data-id="c4"><span><strong>Printed Confirmations:</strong> SmartBuy flight &amp; hotel vouchers + Marriott confirmation #92632562.</span></label>
             <label class="checklist-item"><input type="checkbox" data-id="c5"><span><strong>Daypack Essentials:</strong> Sunglasses, sunscreen, lip balm, moisturizer (dry winter air), and power bank.</span></label>
-            <label class="checklist-item"><input type="checkbox" data-id="c6"><span><strong>Motion Sickness Meds:</strong> Helpful for the winding NH-6 ghat road to Shillong & Dawki.</span></label>
-            <label class="checklist-item"><input type="checkbox" data-id="c7"><span><strong>Cash in Small Denominations:</strong> ₹100/₹500 notes for Dawki boating, parking & local stalls.</span></label>
+            <label class="checklist-item"><input type="checkbox" data-id="c6"><span><strong>Motion Sickness Meds:</strong> Helpful for the winding NH-6 ghat road to Shillong &amp; Dawki.</span></label>
+            <label class="checklist-item"><input type="checkbox" data-id="c7"><span><strong>Cash in Small Denominations:</strong> ₹100/₹500 notes for Dawki boating, parking &amp; local stalls.</span></label>
           </div>
         </div>
       </div>
@@ -1421,6 +1746,36 @@
   <div class="toast" id="toast">Copied to clipboard!</div>
 
   <script>
+    // Theme management (defaults to high-contrast Dark Mode)
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) {
+        btn.textContent = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+      }
+      try {
+        localStorage.setItem('ne2026_theme', theme);
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      showToast('Switched to ' + (next === 'dark' ? 'Dark' : 'Light') + ' Mode');
+    }
+
+    (function initTheme() {
+      let savedTheme = 'dark';
+      try {
+        const stored = localStorage.getItem('ne2026_theme');
+        if (stored === 'light' || stored === 'dark') {
+          savedTheme = stored;
+        }
+      } catch (e) {}
+      applyTheme(savedTheme);
+    })();
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -1455,6 +1810,7 @@
     }
 
     function toggleDay(headerEl) {
+      if (!headerEl) return;
       headerEl.parentElement.classList.toggle('open');
     }
 
@@ -1508,13 +1864,17 @@
     // Checklist persistence
     const checkboxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
     checkboxes.forEach(cb => {
-      const saved = localStorage.getItem('ne2026_' + cb.dataset.id);
-      if (saved === 'true') {
-        cb.checked = true;
-        cb.closest('.checklist-item').classList.add('checked');
-      }
+      try {
+        const saved = localStorage.getItem('ne2026_' + cb.dataset.id);
+        if (saved === 'true') {
+          cb.checked = true;
+          cb.closest('.checklist-item').classList.add('checked');
+        }
+      } catch (e) {}
       cb.addEventListener('change', () => {
-        localStorage.setItem('ne2026_' + cb.dataset.id, cb.checked);
+        try {
+          localStorage.setItem('ne2026_' + cb.dataset.id, cb.checked);
+        } catch (e) {}
         cb.closest('.checklist-item').classList.toggle('checked', cb.checked);
       });
     });
@@ -1522,7 +1882,9 @@
     function resetChecklist() {
       checkboxes.forEach(cb => {
         cb.checked = false;
-        localStorage.removeItem('ne2026_' + cb.dataset.id);
+        try {
+          localStorage.removeItem('ne2026_' + cb.dataset.id);
+        } catch (e) {}
         cb.closest('.checklist-item').classList.remove('checked');
       });
       showToast('Checklist reset');
